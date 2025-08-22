@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gauri Krishna RS - Portfolio</title>
+    <style>
+        /* CSS for minimalist design, inspired by modern animated sites like igloo.inc */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        #hero h1 {
+            font-size: 4em;
+            margin: 10px 0;
+        }
+        #hero .social-links a {
+            margin: 0 10px;
+            color: #333;
+            text-decoration: none;
+        }
+        #hero .social-links a:hover {
+            color: #007bff;
+        }
+        #hero .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        #hero .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav li {
+            margin-left: 20px;
+        }
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        .section-title {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .content-card {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .skills-list, .experience-list, .projects-list, .education-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: left;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        #three-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        footer {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        footer .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+        footer .footer-content a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer .footer-content a:hover {
+            color: #007bff;
+        }
+        footer .contact-details {
+            text-align: right;
+        }
+        /* Add more styles for responsiveness */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 3em;
+            }
+            section {
+                padding: 50px 10px;
+            }
+            footer .footer-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            footer .contact-details {
+                text-align: center;
+            }
+        }
+    </style>
+    <!-- Include Three.js for 3D interactive background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- Include GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <canvas id="three-canvas"></canvas>
+        <div class="photo">
+            <!-- Add your photo here by replacing the src with your image URL or local path -->
+            <img src="your-photo.jpg" alt="Gauri Krishna RS">
+        </div>
+        <h1>Gauri Krishna RS</h1>
+        <div class="social-links">
+            <a href="https://linkedin.com/in/gkrs" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Pranavar90" target="_blank">GitHub</a>
+        </div>
+        <p>Electronics and Communication Engineering Graduate | Embedded Systems & IoT Enthusiast</p>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="content-card">
+            <p>Electronics and Communication Engineering graduate passionate about embedded systems, IoT, and problem-solving. Experienced in developing projects such as an IoT-based health monitoring system and an OTP-secured smart locker. Proven leadership through roles as Chief Financial Officer, NSS Volunteer Secretary, and Department Chairperson. Skilled in communication, decision-making, and project coordination. Eager to apply technical expertise and leadership skills in dynamic, growth-driven environments.</p>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="education-list">
+            <div class="card">
+                <h3>APJ Abdul Kalam Technological University, Kerala, India</h3>
+                <p>Bachelor of Technology - Electronics and Communication Engineering</p>
+                <p>2019 – 2023</p>
+            </div>
+            <div class="card">
+                <h3>St. Thomas Higher Secondary School, Thiruvananthapuram, India</h3>
+                <p>Higher Secondary Education (Science)</p>
+                <p>2017 – 2019</p>
+            </div>
+            <div class="card">
+                <h3>SKV Higher Secondary School, Thiruvananthapuram, India</h3>
+                <p>Secondary Education</p>
+                <p>2017</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Skills Summary</h2>
+        <div class="skills-list">
+            <div class="card">
+                <h3>Languages</h3>
+                <p>C/C++, Embedded C, Python, AT Commands</p>
+            </div>
+            <div class="card">
+                <h3>Frameworks</h3>
+                <p>Arduino Framework, LoRaWAN Protocol, ThingSpeak API, GSM Library for Arduino</p>
+            </div>
+            <div class="card">
+                <h3>Tools</h3>
+                <p>Arduino IDE, ThingSpeak, Serial Monitor, Multimeter, Oscilloscope, LoRa Config Tools, Tinkercad, GSM Config Tools</p>
+            </div>
+            <div class="card">
+                <h3>Platforms</h3>
+                <p>Arduino Uno, NodeMCU, MAX30100, ADXL345, LoRa SX1276, SIM800L GSM Module, 4x4 Keypad, I2C LCD, Electronic Lock</p>
+            </div>
+            <div class="card">
+                <h3>Productivity Tools</h3>
+                <p>MS Office Suite (Word, Excel, PowerPoint), Google Workspace (Docs, Sheets, Slides, Drive)</p>
+            </div>
+            <div class="card">
+                <h3>Soft Skills</h3>
+                <p>Leadership, Team Collaboration, Public Speaking, Time Management, Decision Making, Adaptability</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-list">
+            <div class="card">
+                <h3>Heera IEDC Cell, Kerala, India - Chief Financial Officer</h3>
+                <p>2023 – 2024</p>
+                <p>Financial Oversight: Managed budgeting, expense tracking, and fund allocation for innovation and entrepreneurship projects.</p>
+                <p>Process Optimization: Introduced structured financial reporting, improving transparency and fund utilization by 20%.</p>
+            </div>
+            <div class="card">
+                <h3>Electronics and Communication Engineering Dept., Kerala, India - Chairperson</h3>
+                <p>2021 – 2022</p>
+                <p>Leadership: Led student body operations, coordinating events, academic workshops, and cultural activities for 200+ students.</p>
+                <p>Representation: Acted as liaison between faculty and students, resolving academic and administrative concerns efficiently.</p>
+            </div>
+            <div class="card">
+                <h3>National Service Scheme (NSS), Kerala, India - Volunteer Secretary</h3>
+                <p>2022 – 2023</p>
+                <p>Community Engagement: Organized 10+ outreach programs including blood donation camps, environmental drives, and student volunteering initiatives.</p>
+                <p>Event Management: Facilitated participation of 100+ students in social service projects, ensuring smooth execution and compliance with NSS guidelines.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-list">
+            <div class="card">
+                <h3>IoT-Based Wireless Health Monitoring System for Military Applications</h3>
+                <p>Developed a wearable IoT device using MAX30100 heart rate sensor, ADXL345 accelerometer, and LoRa SX1276 for real-time health and posture monitoring of soldiers. Data transmitted via Arduino Uno and NodeMCU to ThingSpeak Cloud for remote monitoring at control centers. Ensured reliable long-range communication and enhanced data security.</p>
+            </div>
+            <div class="card">
+                <h3>OTP-Based Smart Locker Security System</h3>
+                <p>Designed and implemented a locker system using Arduino Uno, SIM800L GSM Module, Keypad, and LCD Display. OTP generated and sent to user’s registered mobile; locker unlocks upon verification. Applications in banking, offices, and home security. Focused on improving safety compared to traditional key-based systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <p>Get connected</p>
+                <a href="https://github.com/Pranavar90" target="_blank">GitHub</a><br>
+                <a href="https://linkedin.com/in/gkrs" target="_blank">LinkedIn</a><br>
+                <a href="#" target="_blank">Twitter</a>
+            </div>
+            <div class="contact-details">
+                <p>Contact Details</p>
+                <p>sdalia394@gmail.com</p>
+                <p>+91-7013844384</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Three.js for interactive 3D background in hero section (mimicking 3D elements in igloo.inc)
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const geometry = new THREE.BufferGeometry();
+        const vertices = [];
+        for (let i = 0; i < 10000; i++) {
+            vertices.push(THREE.MathUtils.randFloatSpread(2000)); // x
+            vertices.push(THREE.MathUtils.randFloatSpread(2000)); // y
+            vertices.push(THREE.MathUtils.randFloatSpread(2000)); // z
+        }
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        const material = new THREE.PointsMaterial({ color: 0x888888, size: 0.5 });
+        const points = new THREE.Points(geometry, material);
+        scene.add(points);
+
+        camera.position.z = 1000;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            points.rotation.x += 0.0005;
+            points.rotation.y += 0.0005;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // GSAP for scroll animations (smooth scroll effects like igloo.inc)
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray('section').forEach((section, i) => {
+            if (section.id !== 'hero') {
+                gsap.from(section, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    }
+                });
+            }
+        });
+
+        gsap.utils.toArray('.card').forEach((card) => {
+            gsap.from(card, {
+                opacity: 0,
+                scale: 0.9,
+                duration: 0.5,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top bottom',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
